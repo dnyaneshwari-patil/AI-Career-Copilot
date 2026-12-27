@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Activity History - AI Career Copilot</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d1b;
+            color: white;
+            padding: 40px 8%;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #a78bfa;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .history-card {
+            background: #111b30;
+            border: 1px solid #273651;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .history-card h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .history-card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #64748b !important;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: #111b30;
+            padding: 30px;
+            border-radius: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 My Activity History</h1>
+
+    <p class="subtitle">
+        View your previous activities on AI Career Copilot.
+    </p>
+
+    <a href="{{ url_for('home') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    {% if activities %}
+
+        {% for activity in activities %}
+
+            <div class="history-card">
+
+                <h3>{{ activity.feature }}</h3>
+
+                <p>{{ activity.summary }}</p>
+
+                {% if activity.details %}
+                    <p>{{ activity.details }}</p>
+                {% endif %}
+
+                <p class="date">
+                    Date: {{ activity.created_at }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Activity Found</h3>
+            <p>Your activities will appear here after using the features.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

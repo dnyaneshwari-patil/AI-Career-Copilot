@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap | Career Copilot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101c;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #1b1b2d;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5c5d5;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            background: #292941;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #8b5cf6;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #7c3aed;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            color: #a78bfa;
+            margin-top: 22px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Career Roadmap</h1>
+
+    <p class="subtitle">
+        Choose your dream job role and get a step-by-step
+        learning roadmap from beginner to advanced level.
+    </p>
+
+    <form action="/career-roadmap" method="POST">
+
+        <label for="job_role">Select Your Job Role</label>
+
+        <select name="job_role" id="job_role" required>
+
+            <option value="">-- Select Job Role --</option>
+
+            <option>Java Developer</option>
+            <option>Python Developer</option>
+            <option>Full Stack Developer</option>
+            <option>Frontend Developer</option>
+            <option>Backend Developer</option>
+            <option>Data Analyst</option>
+            <option>Software Engineer</option>
+            <option>AI/ML Engineer</option>
+            <option>Cybersecurity Analyst</option>
+            <option>HR Manager</option>
+            <option>Business Analyst</option>
+            <option>Project Manager</option>
+            <option>Marketing Manager</option>
+            <option>Accountant</option>
+            <option>Financial Analyst</option>
+            <option>Banking Associate</option>
+            <option>UI/UX Designer</option>
+            <option>Graphic Designer</option>
+            <option>Content Writer</option>
+            <option>Digital Marketer</option>
+            <option>Sales Executive</option>
+            <option>Teacher</option>
+
+        </select>
+
+        <button type="submit">Generate Career Roadmap</button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

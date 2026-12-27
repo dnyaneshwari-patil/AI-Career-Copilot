@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Results | Career Copilot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            color: #c4b5fd;
+            margin-bottom: 18px;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #a78bfa;
+            margin: 15px 0;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .answer-box {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #4c1d95;
+            color: #ddd6fe;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .question {
+            color: #a78bfa;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .answer-heading {
+            color: #93c5fd;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        .expected-heading {
+            color: #86efac;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        .answer {
+            color: #e2e8f0;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            background: #1e293b;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .expected-answer {
+            color: #dcfce7;
+            line-height: 1.7;
+            background: #142b2a;
+            border: 1px solid #166534;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .empty-answer {
+            color: #fca5a5;
+            font-style: italic;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #7c3aed;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin: 8px;
+        }
+
+        .btn:hover {
+            background: #6d28d9;
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 18px;
+            }
+
+            .score {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Interview Performance Report</h1>
+
+    <p class="subtitle">
+        Your Career Copilot Interview Results
+    </p>
+
+    <!-- Interview Summary -->
+
+    <div class="card">
+
+        <h2>Interview Summary</h2>
+
+        <p>
+            <strong>Job Role:</strong> {{ job_role }}
+        </p>
+
+        <div class="score">
+            {{ score }}%
+        </div>
+
+        <p class="center">
+            Interview Performance Score
+        </p>
+
+    </div>
+
+
+    <!-- Feedback -->
+
+    <div class="card">
+
+        <h2>Performance Feedback</h2>
+
+        <p>{{ feedback }}</p>
+
+    </div>
+
+
+    <!-- Questions and Answers -->
+
+    <div class="card">
+
+        <h2>Your Interview Questions & Answers</h2>
+
+        {% for item in interview_responses %}
+
+            <div class="answer-box">
+
+                <span class="category">
+                    {{ item.category }}
+                </span>
+
+                <p class="question">
+                    Q{{ loop.index }}. {{ item.question }}
+                </p>
+
+                <!-- User Answer -->
+
+                <h3 class="answer-heading">
+                    Your Answer
+                </h3>
+
+                <div class="answer">
+                    {% if item.answer and item.answer.strip() %}
+                        {{ item.answer }}
+                    {% else %}
+                        <span class="empty-answer">
+                            No answer provided.
+                        </span>
+                    {% endif %}
+                </div>
+
+                <!-- Expected Answer -->
+
+                <h3 class="expected-heading">
+                    Expected / Sample Answer
+                </h3>
+
+                <div class="expected-answer">
+                    {{ item.expected_answer }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Improvement Suggestions -->
+
+    <div class="card">
+
+        <h2>Areas to Improve</h2>
+
+        <ul>
+
+            {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <!-- Buttons -->
+
+    <div class="center">
+
+        <a href="/interview" class="btn">
+            Practice Again
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back">← Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

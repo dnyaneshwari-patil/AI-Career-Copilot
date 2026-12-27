@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analysis | Career Copilot</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+    color: white;
+}
+
+nav {
+    padding: 22px 7%;
+    background: #0d1425;
+    border-bottom: 1px solid #26334b;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header span {
+    color: #a78bfa;
+}
+
+.header p {
+    color: #94a3b8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: #111b30;
+    border: 1px solid #293751;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.score {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #8b5cf6 {{ score }}%,
+        #26334b {{ score }}%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+.score-inner {
+    width: 132px;
+    height: 132px;
+    background: #111b30;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-inner strong {
+    font-size: 38px;
+    color: #c4b5fd;
+}
+
+.score-inner small {
+    color: #94a3b8;
+}
+
+.note {
+    text-align: center;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #0a1428;
+    border: 1px solid #293751;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: #a78bfa;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: #1c3150;
+    color: #93c5fd;
+    font-size: 13px;
+}
+
+.missing {
+    background: #392331;
+    color: #fda4af;
+}
+
+.feedback {
+    background: #172d40;
+    border: 1px solid #256d85;
+    padding: 20px;
+    border-radius: 12px;
+    color: #7dd3fc;
+    line-height: 1.7;
+}
+
+.suggestion {
+    background: #0a1428;
+    border-left: 4px solid #8b5cf6;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.suggestion strong {
+    color: #c4b5fd;
+}
+
+.text-box {
+    background: #0a1222;
+    border: 1px solid #26334b;
+    padding: 20px;
+    border-radius: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: linear-gradient(90deg,#7c3aed,#2563eb);
+    color: white;
+    text-decoration: none;
+    margin-top: 22px;
+}
+
+@media(max-width:700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ CareerCopilot</div>
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Resume <span>Analysis Dashboard</span></h1>
+
+        <p>Your resume analysis is completed successfully.</p>
+
+        <p style="color:#a78bfa; margin-top:12px; font-weight:bold;">
+            🎯 Target Career: {{ job_role }}
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>📊 Resume Score</h2>
+
+            <div class="score">
+                <div class="score-inner">
+                    <strong>{{ score }}%</strong>
+                    <small>Skill Score</small>
+                </div>
+            </div>
+
+            <p class="note">
+                Based on matching skills listed for your selected job role.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>📈 Skill Overview</h2>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>{{ detected_skills|length }}</h3>
+                    <p>Detected Skills</p>
+                </div>
+
+                <div class="stat">
+                    <h3>{{ missing_skills|length }}</h3>
+                    <p>Skills to Explore</p>
+                </div>
+            </div>
+
+            <br>
+
+            <div class="feedback">
+                🤖 {{ feedback }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✅ Detected Skills</h2>
+
+            <div class="skill-list">
+                {% for skill in detected_skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% else %}
+                    <p>No matching skills detected.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Skills to Explore</h2>
+
+            <div class="skill-list">
+                {% for skill in missing_skills %}
+                    <span class="skill missing">{{ skill }}</span>
+                {% else %}
+                    <p>All listed skills detected!</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- NEW FEATURE -->
+        
+<div class="card full">
+    <h2>🚀 Personalized Resume Improvement Suggestions</h2>
+
+    {% for suggestion in improvement_suggestions %}
+        <div class="suggestion">
+            <strong>💡 Suggestion {{ loop.index }}</strong>
+            <br>
+            {{ suggestion }}
+        </div>
+    {% endfor %}
+</div>
+
+
+            <div class="suggestion">
+                <strong>2. Build Practical Projects</strong><br>
+                Create at least two projects related to {{ job_role }}.
+                Add project descriptions and technologies used to your resume.
+            </div>
+
+            <div class="suggestion">
+                <strong>3. Improve Your Resume</strong><br>
+                Use clear headings, bullet points and simple formatting.
+                Mention your education, skills and projects.
+            </div>
+
+            <div class="suggestion">
+                <strong>4. Prepare for Interviews</strong><br>
+                Revise your core concepts and practise explaining your projects.
+            </div>
+        </div>
+
+        <div class="card full">
+            <h2>📑 Extracted Resume Content</h2>
+
+            <div class="text-box">
+                <pre>{{ resume_text }}</pre>
+            </div>
+
+            <a href="/resume" class="btn">
+                Upload Another Resume →
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

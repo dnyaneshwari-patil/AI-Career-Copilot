@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Interview Coach | Career Copilot</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+    color: white;
+}
+
+nav {
+    padding: 22px 7%;
+    background: #0d1425;
+    border-bottom: 1px solid #26334b;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header span {
+    color: #a78bfa;
+}
+
+.header p {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.card {
+    background: #111b30;
+    border: 1px solid #293751;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    background: #0a1428;
+    border: 1px solid #394966;
+    color: white;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background: linear-gradient(90deg,#7c3aed,#2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.info {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .container {
+        margin: 20px auto;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ CareerCopilot</div>
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="header">
+        <h1>AI <span>Interview Coach</span></h1>
+        <p>
+            Practice interview questions, improve your answers
+            and prepare confidently for your dream job.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <h2>🎯 Select Your Interview Role</h2>
+
+        <form action="/interview" method="POST">
+
+            <div class="form-group">
+                <label for="job_role">Choose Job Role</label>
+
+                <select name="job_role" id="job_role" required>
+
+                    <option value="">-- Select Job Role --</option>
+
+                    <optgroup label="IT & Software">
+                        <option>Java Developer</option>
+                        <option>Python Developer</option>
+                        <option>Full Stack Developer</option>
+                        <option>Frontend Developer</option>
+                        <option>Backend Developer</option>
+                        <option>Data Analyst</option>
+                        <option>Software Engineer</option>
+                        <option>AI/ML Engineer</option>
+                        <option>Cybersecurity Analyst</option>
+                    </optgroup>
+
+                    <optgroup label="Management">
+                        <option>HR Manager</option>
+                        <option>Business Analyst</option>
+                        <option>Project Manager</option>
+                        <option>Marketing Manager</option>
+                    </optgroup>
+
+                    <optgroup label="Finance">
+                        <option>Accountant</option>
+                        <option>Financial Analyst</option>
+                        <option>Banking Associate</option>
+                    </optgroup>
+
+                    <optgroup label="Design">
+                        <option>UI/UX Designer</option>
+                        <option>Graphic Designer</option>
+                    </optgroup>
+
+                    <optgroup label="Other Careers">
+                        <option>Content Writer</option>
+                        <option>Digital Marketer</option>
+                        <option>Sales Executive</option>
+                        <option>Teacher</option>
+                    </optgroup>
+
+                </select>
+            </div>
+
+            <button type="submit" class="btn">
+                Start Interview Practice →
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+        <h2>🧠 What You Will Get</h2>
+
+        <p class="info">
+            ✔ Technical Interview Questions<br><br>
+            ✔ HR Interview Questions<br><br>
+            ✔ Answer Submission<br><br>
+            ✔ Answer Evaluation<br><br>
+            ✔ Performance Score<br><br>
+            ✔ Improvement Suggestions
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

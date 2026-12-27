@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Recommendations | Career Copilot</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.job-title {
+    font-size: 22px;
+    color: #c4b5fd;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.match {
+    font-size: 28px;
+    color: #a78bfa;
+    font-weight: bold;
+}
+
+.progress-bg {
+    background: #334155;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+}
+
+.progress {
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    height: 100%;
+    border-radius: 20px;
+}
+
+h3 {
+    color: #e2e8f0;
+    margin: 20px 0 10px;
+}
+
+ul {
+    padding-left: 22px;
+    line-height: 2;
+    color: #cbd5e1;
+}
+
+.empty {
+    text-align: center;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    background: #7c3aed;
+    color: white;
+    margin: 8px;
+}
+
+.btn:hover {
+    background: #6d28d9;
+}
+
+.buttons {
+    text-align: center;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💼 Your Job Recommendations</h1>
+
+    <p class="subtitle">
+        Top matching career opportunities based on your skills.
+    </p>
+
+    <div class="card">
+        <h3>Your Entered Skills</h3>
+        <p style="color:#cbd5e1;line-height:1.8;">
+            {{ user_skills }}
+        </p>
+    </div>
+
+    {% if recommendations %}
+
+        {% for job in recommendations %}
+
+        <div class="card">
+
+            <div class="job-title">
+                {{ loop.index }}. {{ job.title }}
+            </div>
+
+            <p>Skills Match</p>
+
+            <div class="match">
+                {{ job.match }}%
+            </div>
+
+            <div class="progress-bg">
+                <div class="progress"
+                     style="width: {{ job.match }}%;">
+                </div>
+            </div>
+
+            <h3>✅ Matched Skills</h3>
+
+            <ul>
+                {% for skill in job.matched_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>📚 Skills to Learn</h3>
+
+            {% if job.missing_skills %}
+                <ul>
+                    {% for skill in job.missing_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p style="color:#cbd5e1;">
+                    You have all the listed required skills!
+                </p>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Matching Jobs Found</h3>
+            <p>
+                Try entering more relevant skills such as
+                Java, Python, SQL, HTML, CSS or MySQL.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <div class="buttons">
+
+        <a href="/job-recommendation" class="btn">
+            Try Again
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back">← Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>
